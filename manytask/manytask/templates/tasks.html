@@ -48,8 +48,6 @@
         {% endfor %}
         {% set solved_group_score = solved_group_scores|sum %}
 
-        {% set lecture_link = get_links(course_name, group.name) %}
-
         <div class="container-fluid rounded mt-lecture {{ 'special' if group.special else '' }}"
              data-group-start="{{ group.start.isoformat() }}">
 
@@ -125,13 +123,13 @@
                         {% endif %}
                     </div>
 
-                    {% if lecture_link %}
-                        <a href="{{ lecture_link }}"
+                    {% if group.recording_url %}
+                        <a href="{{ group.recording_url }}"
                            class="btn btn-outline-primary btn-sm"
                            target="_blank"
                            rel="noopener noreferrer">
                             <i class="fas fa-book-open me-1"></i>
-                            Лекция
+                            Запись лекции
                         </a>
                     {% endif %}
                 </div>

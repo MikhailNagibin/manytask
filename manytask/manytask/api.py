@@ -1954,25 +1954,3 @@ def assign_program_manager(course_name: str, validated_data: AssignProgramManage
         role=ROLE_PROGRAM_MANAGER,
     )
     return jsonify(response.model_dump()), HTTPStatus.CREATED
-
-
-def get_group_link(course_name: str, group_name: str) -> str:
-    load_dotenv()
-
-    TOKEN = os.getenv("YANDEX_DISK_TOKEN")
-
-    headers = {
-        "Authorization": f"OAuth {TOKEN}"
-    }
-    file_path = f"/{course_name}/{group_name}/lecture.mp4"
-
-    response = requests.get(
-        "https://cloud-api.yandex.net/v1/disk/resources",
-        headers=headers,
-        params={
-            "path": file_path,
-            "fields": "public_url"
-        }
-    )
-    ans = response.json()
-    return ans["public_url"] if "public_url" in ans else ""

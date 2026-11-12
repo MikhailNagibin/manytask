@@ -883,6 +883,11 @@ class DataBaseApi(StorageApi):
                             is_bonus=task.is_bonus,
                             is_large=task.is_large,
                             is_special=task.is_special,
+                            recording_url=(
+                                AnyUrl(group.recording_url)
+                                if group.recording_url
+                                else None
+                            ),
                             url=AnyUrl(task.url) if task.url is not None else None,
                         )
                     )
@@ -1408,7 +1413,13 @@ class DataBaseApi(StorageApi):
                 task_group = DataBaseApi._update_or_create(
                     session,
                     models.TaskGroup,
-                    defaults={"enabled": group.enabled, "position": group_pos},
+                    defaults={
+                        "enabled": group.enabled,
+                        "position": group_pos,
+                        "recording_url": str(group.recording_url)
+                                        if group.recording_url is not None
+                                        else None,
+                    },
                     name=group.name,
                     course_id=course.id,
                 )

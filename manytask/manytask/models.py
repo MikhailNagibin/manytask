@@ -331,6 +331,7 @@ class TaskGroup(Base):
     deadline_id: Mapped[Optional[int]] = mapped_column(ForeignKey(Deadline.id))
     enabled: Mapped[bool] = mapped_column(server_default="true", default=True)
     position: Mapped[int] = mapped_column(server_default="0", default=0)  # order number
+    recording_url: Mapped[Optional[str]] = mapped_column(nullable=True)
 
     # relationships
     course: Mapped["Course"] = relationship(back_populates="task_groups")

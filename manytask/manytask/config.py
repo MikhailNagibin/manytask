@@ -225,7 +225,7 @@ class ManytaskGroupConfig(BaseModel):
     group: str
 
     enabled: bool = True
-
+    recording_url: Optional[AnyUrl] = None
     # Note: use Optional/Union[...] instead of ... | None as pydantic does not support | in older python versions
     start: datetime
     steps: dict[float, Union[datetime, timedelta]] = Field(default_factory=dict)
